@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine Cortes - Hub Oficial</title>
+    <style>
+        :root {
+            --bg-color: #06080c;
+            --card-bg: #0f1319;
+            --input-bg: #161b22;
+            --neon-blue: #00f0ff;
+            --neon-glow: rgba(0, 240, 255, 0.3);
+            --text-color: #ffffff;
+            --text-secondary: #8b9bb4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 5vw 10vh, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 95vw 80vh, rgba(0, 240, 255, 0.04) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Barra de Navegação */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 5%;
+            background-color: rgba(6, 8, 12, 0.85);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .nav-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-glow);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Container Principal */
+        .main-content {
+            max-width: 800px;
+            width: 100%;
+            margin: 120px auto 4rem auto;
+            padding: 0 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Hero / Boas-vindas */
+        .hero-section {
+            text-align: center;
+            padding: 2rem 1rem 3rem 1rem;
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Painel Central */
+        .panel-box {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            position: relative;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .panel-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+        }
+
+        .panel-title {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        /* Botões de Redes Sociais e Typeform */
+        .button-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.2rem 1.75rem;
+            background-color: var(--input-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-link span.icon-text {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-link .arrow {
+            font-size: 1rem;
+            opacity: 0.5;
+            transition: transform 0.2s;
+        }
+
+        /* Efeitos hover específicos */
+        .btn-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 240, 255, 0.15);
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+        }
+
+        .btn-link:hover .arrow {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        /* Destaque para o botão de sugestões */
+        .btn-highlight {
+            background: linear-gradient(90deg, #00b4db, #00f0ff);
+            color: #06080c;
+        }
+
+        .btn-highlight:hover {
+            color: #06080c;
+            box-shadow: 0 0 25px var(--neon-glow);
+            opacity: 0.95;
+        }
+
+        .btn-highlight .arrow {
+            color: #06080c;
+        }
+
+        /* Rodapé */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegação -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">Cine Cortes</a>
+    </nav>
+
+    <!-- Espaço Principal -->
+    <main class="main-content">
+        
+        <!-- Bloco de Apresentação -->
+        <section class="hero-section">
+            <h1>Cine Cortes</h1>
+            <p>Os melhores momentos do cinema, direto na sua tela. Acompanhe nossos canais oficiais e envie suas ideias de cenas para os próximos vídeos!</p>
+        </section>
+
+        <!-- Painel Central de Links -->
+        <div class="panel-box">
+            <h2 class="panel-title">Acesse Nossos Canais</h2>
+            
+            <div class="button-stack">
+                
+                <!-- Link do TikTok -->
+                <a href="https://www.tiktok.com/@orglua?_r=1&_t=ZS-97AA8j76Wf6" target="_blank" class="btn-link">
+                    <span class="icon-text">🎵 TikTok Oficial</span>
+                    <span class="arrow">➔</span>
+                </a>
+
+                <!-- Link do YouTube -->
+                <a href="https://youtube.com/@cine_cortesoficial?si=p_JI2s2JDmmSbOPD" target="_blank" class="btn-link">
+                    <span class="icon-text">▶ Canal no YouTube</span>
+                    <span class="arrow">➔</span>
+                </a>
+
+                <!-- Link do Typeform (Sugestões) -->
+                <a href="https://form.typeform.com/to/odFrSmki" target="_blank" class="btn-link btn-highlight">
+                    <span class="icon-text">💡 Enviar Sugestão de Filme / Série</span>
+                    <span class="arrow">➔</span>
+                </a>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <p>© 2026 CINE CORTES. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
